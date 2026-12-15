@@ -7,6 +7,18 @@ overrides:
   '@solana/web3.js': 1.87.6
   '@solana/buffer-layout': 4.0.0
 
+  "cipher-base@>=1.0.0 <1.0.7": "1.0.7"
+  "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
+  "elliptic@>=6.0.0 <6.6.1": "6.6.1"
+  "fast-xml-parser@>=4.0.0 <4.5.7": "4.5.7"
+  "pbkdf2@>=3.0.0 <3.1.7": "3.1.7"
+  "protobufjs@>=7.0.0 <7.6.6": "7.6.6"
+  "sha.js@>=2.0.0 <2.4.12": "2.4.12"
+  "shell-quote@>=1.0.0 <1.12.0": "1.12.0"
+  "@babel/traverse@>=7.0.0 <7.23.2": "7.29.0"
+  "crypto-js@<4.2.0": "4.2.0"
+  "immutable@>=4.0.0 <4.3.9": "4.3.9"
+
 # Native/postinstall scripts allowed to run on install. All have pure-JS fallbacks except esbuild (tsup).
 allowBuilds:
   bigint-buffer: true
