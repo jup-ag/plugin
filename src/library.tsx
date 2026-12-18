@@ -61,6 +61,11 @@ async function loadJupiter() {
     return;
   }
 
+  // Skip CDN script fetch when the renderer is already registered (e.g. npm build or preloaded)
+  if (typeof window !== 'undefined' && (window as any).JupiterRenderer?.RenderJupiter) {
+    return;
+  }
+
   try {
     // Load all the scripts
     await loadRemote('jupiter-load-script-app', `${scriptDomain}/${bundleName}-app.js`, 'text/javascript');
@@ -75,19 +80,23 @@ const defaultStyles: CSSProperties = {
 };
 
 const RenderLoadableJupiter = (props: IInit) => {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(
+    () => typeof window !== 'undefined' && Boolean((window as any).JupiterRenderer?.RenderJupiter),
+  );
   useEffect(() => {
-    loadJupiter();
-
-    let intervalId: NodeJS.Timer;
-    if (!loaded) {
-      intervalId = setInterval(() => {
-        const instance = (window as any).JupiterRenderer?.RenderJupiter;
-        if (instance) {
-          setLoaded(true);
-        }
-      }, 50);
+    if (loaded) {
+      return;
     }
+
+    loadJupiter().catch(() => {});
+
+    const intervalId = setInterval(() => {
+      const instance = (window as any).JupiterRenderer?.RenderJupiter;
+      if (instance) {
+        setLoaded(true);
+      }
+    }, 50);
+
     return () => {
       clearInterval(intervalId);
     };

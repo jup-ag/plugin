@@ -1,6 +1,6 @@
 {
   "name": "@jup-ag/plugin",
-  "version": "1.0.19",
+  "version": "1.0.20",
   "packageManager": "pnpm@11.2.2",
   "private": false,
   "license": "MIT",
