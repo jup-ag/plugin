@@ -12,7 +12,6 @@ const nextConfig = {
     return config;
   },
   reactStrictMode: true,
-  swcMinify: true,
   transpilePackages: [],
 };
 
