@@ -5,7 +5,8 @@ import { Wallet } from '@jup-ag/wallet-adapter';
 import { Connection, PublicKey } from '@solana/web3.js';
 import { WalletContextState } from '@jup-ag/wallet-adapter';
 import EventEmitter from 'events';
-import { QuoteResponse, SwapResult } from 'src/contexts/SwapContext';
+import { IForm, QuoteResponse, SwapResult } from 'src/contexts/SwapContext';
+import { Screens } from 'src/contexts/ScreenProvider';
 import { TransactionError } from './TransactionError';
 
 declare global {
@@ -118,7 +119,7 @@ export interface IInit {
   /** Callback when there's changes to the form */
   onFormUpdate?: (form: IForm) => void;
   /** Callback when there's changes to the screen */
-  onScreenUpdate?: (screen: IScreen) => void;
+  onScreenUpdate?: (screen: Screens) => void;
 
   /** Internal resolves */
 
