@@ -1,5 +1,15 @@
 import { init as ogInit, resume, close, appProps, syncProps } from './library';
-import { IInit } from './types';
+import type {
+  DEFAULT_EXPLORER,
+  FormProps,
+  IInit,
+  JupiterPlugin,
+  SwapMode,
+  WidgetPosition,
+  WidgetSize,
+} from './types';
+import type { IForm, QuoteResponse, SwapResult, SwappingStatus } from './contexts/SwapContext';
+import type { Screens } from './contexts/ScreenProvider';
 
 import { RenderJupiter } from '.';
 
@@ -16,3 +26,18 @@ async function init(props: IInit) {
 }
 
 export { init, resume, close, appProps, syncProps };
+
+export type {
+  DEFAULT_EXPLORER,
+  FormProps,
+  IForm,
+  IInit,
+  JupiterPlugin,
+  QuoteResponse,
+  Screens,
+  SwapMode,
+  SwapResult,
+  SwappingStatus,
+  WidgetPosition,
+  WidgetSize,
+};
