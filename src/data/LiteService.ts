@@ -1,5 +1,5 @@
 
-const BASE_URL = 'https://lite-api.jup.ag/swap/v1';
+const BASE_URL = 'https://api.jup.ag/swap/v2';
 
 export class LiteapiClient {
   static async getProgramIdToLabel(): Promise<Record<string, string>> {
